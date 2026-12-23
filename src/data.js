@@ -15,19 +15,19 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/kumdonalsien/",
   resume: "/resume/Kum_Donalsien_Akwo_Resume.pdf",
   bio: [
-    "I'm Kum Donalsien Akwo, a Computer Engineering graduate from the College of Technology, University of Buea, specializing in Networks and Security. My work sits at the meeting point of network engineering and cybersecurity: designing infrastructure that performs, and defending it against real threats.",
-    "Over the past two years I've built hands-on experience with enterprise networks at Telnet Cameroon. I've configured Cisco and Fortigate systems, deployed secure and wireless networks, worked with routing protocols like OSPF and BGP, and set up IP surveillance and satellite internet on client sites. I later returned in a senior capacity to train and mentor a new batch of interns.",
-    "Alongside the field work, I build my own security tools. My capstone, Bastion IDS, is a four-layer hybrid intrusion detection system that combines signature matching, machine learning, deep learning, and behavioural anomaly detection into one real-time platform, shipped as a full desktop application.",
-    "I'm driven by systems that hold up under pressure, not just in a demo. I care about detection that works on live traffic, defenses that survive contact with real attackers, and clear, honest engineering. My direction is a security career that spans both sides of the fence, offensive and defensive.",
+    "I'm Kum Donalsien Akwo, a Computer Engineering graduate from the College of Technology, University of Buea, with a focus in networks and security. My work sits at the meeting point of network engineering and cybersecurity: designing infrastructure that performs and defending it against real threats.",
+    "Over the past two years I've built hands-on experience with enterprise networks at Telnet Cameroon. I've configured Cisco and Fortigate systems, deployed secure and wireless networks, worked with routing protocols like OSPF and BGP and set up IP surveillance and internet connectivity on client sites. I later returned to train and supervise a new cohort of interns.",
+    "Alongside the field work, I build my own security tools. My final-year project, Bastion IDS, is a four-layer hybrid intrusion detection system that combines signature matching, machine learning, deep learning and behavioural anomaly detection into one real-time platform, shipped as a full desktop application.",
+    "I'm driven by systems that hold up under pressure, not just in a demo. I care about detection that works on live traffic, defenses that survive contact with real attackers and clear, honest engineering. My direction is a security career that spans both sides of the fence, offensive and defensive.",
   ],
 };
 
 // Neutral, factual quick facts (not brag stats)
 export const FACTS = [
-  { k: "Education",  v: "B.Tech, Computer Engineering (Networks and Security), College of Technology, University of Buea, First Class" },
-  { k: "Focus",      v: "Network security, intrusion detection, machine learning for cyber defense, defensive security" },
+  { k: "Education",  v: "B.Tech, Computer Engineering, College of Technology, University of Buea. First Class Honours, CGPA 3.73 / 4.0" },
+  { k: "Focus",      v: "Network security, intrusion detection, machine learning for cyber defense, security of AI systems" },
   { k: "Experience", v: "Network and security engineering, Telnet Cameroon (2024 to present)" },
-  { k: "Currently",  v: "Graduate, open to funded study, roles, and collaborations" },
+  { k: "Currently",  v: "B.Eng, Computer Engineering at FET, University of Buea. Open to funded study, roles and collaborations" },
   { k: "Based in",   v: "Buea, Cameroon" },
 ];
 
@@ -143,8 +143,8 @@ export const PROJECTS = [
   {
     title: "CheckAm",
     year: "2026",
-    desc: "A live service where ordinary people paste a suspicious message and find out whether it is a scam, built on top of the Stop Arnaque 237 dataset. Fraud analysts see past the single message to the wider campaign behind it. Evaluated on a blind set rather than on the data it learned from. The blind numbers are the ones published.",
-    tags: ["Python", "React PWA", "Scam Detection", "AI Agents", "Apache-2.0"],
+    desc: "A deployed fraud intelligence platform for Cameroon. Anyone can check a message, link, number, screenshot or spoken story, from any channel, for any kind of fraud and get a verdict in under a minute with the evidence behind it. A multi-agent pipeline investigates each case and a critic gates the verdict against hard evidence. Fraud analysts get a desk with role-based access that links messages into campaigns and publishes signed public alerts. Nothing about the user is stored. Web, WhatsApp and Telegram.",
+    tags: ["Python", "FastAPI", "React PWA", "AI Agents", "Fraud Intelligence", "Apache-2.0"],
     repo: "https://github.com/kadian-arch/checkam",
     links: [
       { label: "Live site", href: "https://checkam.me" },
