@@ -230,7 +230,7 @@ export const POSTS = [
   },
   {
     title: "Bastion IDS: Layer Contribution, Threshold Sensitivity, and Consensus Rule Design in a Deployed Hybrid Intrusion Detection System",
-    blurb: "A co-authored research paper that measures how much each detection layer of Bastion contributes, how sensitive it is to its alert thresholds, and how the consensus rule that fuses the layers is designed. Submitted to the Journal of Cyber Security Technology (Taylor & Francis).",
+    blurb: "A co-authored research paper that measures how much each detection layer of Bastion contributes, how sensitive it is to its alert thresholds, and how the consensus rule that fuses the layers is designed. Submitted to the Journal of Cyber Security Technology (Taylor and Francis).",
     date: "Submitted, 2026",
     tag: "Article",
     href: "",
