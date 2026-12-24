@@ -6,7 +6,7 @@
 export const PROFILE = {
   name: "Kum Donalsien Akwo",
   role: "Cybersecurity and Network Engineer",
-  pitch: "I design and defend networks, from enterprise infrastructure to AI-driven intrusion detection.",
+  pitch: "I build and defend systems, from enterprise networks and AI-driven intrusion detection to the security of AI agents themselves.",
   location: "Buea, Cameroon",
   email: "donalsienkum@gmail.com",
   phone: "+237 671 172 400",
@@ -34,13 +34,14 @@ export const FACTS = [
 export const SKILLS = [
   {
     group: "Security",
-    items: ["IDS / IPS", "Penetration Testing", "Ethical Hacking", "Snort", "Suricata",
-            "Wireshark", "Nmap", "Fortigate", "Kali Linux"],
+    items: ["IDS / IPS", "Penetration Testing", "Ethical Hacking", "LLM and AI-Agent Security",
+            "Prompt-Injection Defence", "Threat Intelligence", "Snort", "Suricata",
+            "Wireshark", "Nmap", "Fortigate", "Kali Linux", "MITRE ATT&CK"],
   },
   {
     group: "Networking",
     items: ["Cisco IOS", "Routers and Switches", "OSPF", "BGP", "IS-IS", "RIP",
-            "Network Design", "Wireless", "IP Addressing"],
+            "Network Design", "Wireless", "IP Addressing", "Secure Remote Access"],
   },
   {
     group: "Cloud and AWS",
@@ -48,13 +49,17 @@ export const SKILLS = [
             "CloudFront / CDN", "CloudWatch", "Route 53"],
   },
   {
-    group: "Programming",
-    items: ["Python", "JavaScript", "C", "MySQL"],
-  },
-  {
     group: "AI and ML",
     items: ["scikit-learn", "Keras / TensorFlow", "pandas", "Random Forest", "XGBoost", "CatBoost",
-            "Isolation Forest", "Autoencoders", "Deep Neural Networks", "LLM Evaluation"],
+            "Isolation Forest", "Autoencoders", "Deep Neural Networks", "Multi-Agent Systems", "LLM Evaluation"],
+  },
+  {
+    group: "Privacy and Cryptography",
+    items: ["Cryptographic Commitments", "Zero-Knowledge Proofs", "Ed25519 Signing", "Provenance Tagging"],
+  },
+  {
+    group: "Programming",
+    items: ["Python", "JavaScript", "C", "SQL", "MySQL"],
   },
   {
     group: "Frameworks and Tools",
@@ -108,12 +113,12 @@ export const BASTION = {
   tagline: "Hybrid Network Intrusion Detection System",
   year: "2025 to 2026",
   summary:
-    "A four-layer intrusion detection system that combines signature matching, a machine-learning ensemble, a deep neural network, and behavioural anomaly detection into one real-time pipeline. Built from the ground up and shipped as a Windows desktop application with a full SOC-style dashboard.",
+    "A four-layer intrusion detection system that combines signature matching, a machine-learning ensemble, a deep neural network and behavioural anomaly detection into one real-time pipeline. Built from the ground up and shipped as a Windows desktop application with a full SOC-style dashboard.",
   highlights: [
     "47,357 live Emerging Threats signatures at Layer 1 for instant verdicts on known attacks",
     "Machine-learning ensemble (Random Forest, XGBoost, CatBoost) trained on 650k+ labelled flows",
     "Deep neural network specialist plus an unsupervised anomaly engine for zero-day behaviour",
-    "Live packet capture, forensic reports (PDF / HTML / CSV), and analyst feedback loop",
+    "Live packet capture, forensic reports (PDF / HTML / CSV) and an analyst feedback loop",
   ],
   stack: ["Python", "FastAPI", "React", "Electron", "TensorFlow", "XGBoost", "CatBoost", "Scapy"],
   repo: "https://github.com/kadian-arch/bastion-ids",
@@ -126,7 +131,7 @@ export const PROJECTS = [
     title: "Stillwatch",
     year: "2026",
     desc: "Watches for the silence. Every home monitoring product tells you when something happens; for somebody living alone the dangerous thing is when nothing does. Stillwatch tells somebody who left the house from somebody who stopped moving in it, by classifying each camera as a way out or an interior room and reading the sequence rather than a threshold. It learns each household's own rhythm hour by hour, says why in a sentence every time and never requests or stores video. Live, watched from outside its own deployment so that a service which has quietly died raises an alarm instead of looking like a quiet house.",
-    tags: ["Python", "Flask", "Ring Partner API", "AWS", "Apache-2.0", "Live"],
+    tags: ["Python", "Flask", "Heroku", "Cloudflare", "Apache-2.0", "Live"],
     repo: "https://github.com/kadian-arch/stillwatch",
     links: [
       { label: "Live site", href: "https://stillwatch.tech" },
@@ -155,17 +160,18 @@ export const PROJECTS = [
   {
     title: "Countersign",
     year: "2026",
-    desc: "Payment guardrails for AI agents. Countersign sits between an AI shopping assistant and a shop's PayPal account, so a stranger's email cannot talk the agent into moving money. Every refund or payout the agent proposes is checked against the shop's own rules before it leaves, and a refusal is explained in plain words rather than returned as an error code. Built for the PayPal AI Hackathon on the PayPal REST sandbox.",
-    tags: ["Python", "AI Agents", "Payments", "Prompt Injection", "Apache-2.0"],
+    desc: "Payment guardrails for AI agents. An AI assistant runs a small seller's payment back office, the refunds, payouts and disputes, behind a guard that intercepts every money-moving action. It tags each input by where it came from and checks it against the shop's own compiled policy, so a stranger's message cannot socially engineer the agent into paying out, and every refusal is explained in plain words rather than returned as an error code. Red-teamed with and without the guard, which held the losses the unguarded agent took to zero. Built for the PayPal AI Hackathon on the PayPal sandbox.",
+    tags: ["Python", "AI Agents", "Payments", "Prompt Injection", "PayPal", "Apache-2.0", "Live"],
     repo: "https://github.com/kadian-arch/countersign",
     links: [
       { label: "Live demo", href: "https://countersign-l6fh.onrender.com" },
+      { label: "Devpost", href: "https://devpost.com/software/countersign-59py8w" },
     ],
   },
   {
     title: "Stop Arnaque 237",
     year: "2026",
-    desc: "An open dataset of scams in Cameroon, collected from the people who receive them. Real scam messages, calls and schemes sit next to the genuine MTN and Orange messages they copy, in English, French and Pidgin, all anonymized and labelled so detection tools can learn to tell them apart.",
+    desc: "An open dataset of scams in Cameroon, collected from the people who receive them. Real scam messages, calls and schemes sit next to the genuine MTN and Orange messages they copy, in English, French and Pidgin, all anonymized and labelled so detection tools can learn to tell them apart. Released under CC BY 4.0 and now at version 2.0.",
     tags: ["Open Data", "Scam Detection", "Privacy", "Python", "Dataset"],
     repo: "https://github.com/kadian-arch/stop-arnaque-237",
     links: [
@@ -190,6 +196,9 @@ export const PROJECTS = [
     desc: "Proof of fair AI hiring, built on the Midnight blockchain. A Compact smart contract cryptographically proves that each hiring decision followed an agreed fairness policy: it issues a receipt when the rules hold, and refuses one when a forbidden attribute like age changes the outcome, all without exposing any candidate data.",
     tags: ["Midnight", "Smart Contract", "Privacy", "Cryptography", "Hackathon"],
     repo: "https://github.com/Eman2123/fairglass",
+    links: [
+      { label: "Devpost", href: "https://devpost.com/software/fairglass-proof-of-fair-ai-hiring" },
+    ],
   },
   {
     title: "Network Monitoring Tools Evaluation",
@@ -230,7 +239,7 @@ export const POSTS = [
   },
   {
     title: "Bastion IDS: Layer Contribution, Threshold Sensitivity, and Consensus Rule Design in a Deployed Hybrid Intrusion Detection System",
-    blurb: "A co-authored research paper that measures how much each detection layer of Bastion contributes, how sensitive it is to its alert thresholds, and how the consensus rule that fuses the layers is designed. Submitted to the Journal of Cyber Security Technology (Taylor and Francis).",
+    blurb: "A co-authored research paper that measures how much each detection layer of Bastion contributes, how sensitive it is to its alert thresholds, and how the consensus rule that fuses the layers is designed. Submitted to the Journal of Cyber Security Technology (Taylor & Francis).",
     date: "Submitted, 2026",
     tag: "Article",
     href: "",
