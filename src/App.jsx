@@ -7,6 +7,7 @@ import Certifications from "./components/Certifications";
 import Writing from "./components/Writing";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import ChatWidget from "./components/ChatWidget";
 import { Analytics } from "@vercel/analytics/react";
 
 export default function App() {
@@ -23,6 +24,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <ChatWidget />
       <Analytics />
     </>
   );
