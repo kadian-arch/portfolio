@@ -4,9 +4,15 @@
 
 import { SYSTEM_PROMPT } from "./_knowledge.js";
 
-// Groq is OpenAI-compatible. Swap MODEL for any current Groq chat model if this one is retired.
+// Groq is OpenAI-compatible. The function tries these models in order and uses the first that
+// answers, so if one is retired or rate-limited it rotates to the next automatically.
+// Verified live on Groq, December 2026. To refresh the list: GET https://api.groq.com/openai/v1/models
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
-const MODEL = "llama-3.3-70b-versatile";
+const MODELS = [
+  "openai/gpt-oss-120b",
+  "openai/gpt-oss-20b",
+  "qwen/qwen3.8-27b",
+];
 
 const MAX_TURNS = 8;        // how many past messages to keep for context
 const MAX_CHARS = 1500;     // cap on a single user message
@@ -23,6 +29,36 @@ function readBody(req) {
     });
     req.on("error", () => resolve({}));
   });
+}
+
+async function askGroq(model, messages, key) {
+  const payload = {
+    model,
+    messages,
+    temperature: 0.3,
+    max_tokens: 1024,
+  };
+  // gpt-oss are reasoning models; keep reasoning minimal so the visible answer is not truncated.
+  if (model.startsWith("openai/gpt-oss")) payload.reasoning_effort = "low";
+
+  const res = await fetch(GROQ_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
+    body: JSON.stringify(payload),
+  });
+
+  if (!res.ok) {
+    const detail = await res.text().catch(() => "");
+    const err = new Error(`Groq ${res.status}`);
+    err.status = res.status;
+    err.detail = detail;
+    throw err;
+  }
+
+  const data = await res.json();
+  const reply = data?.choices?.[0]?.message?.content?.trim();
+  if (!reply) throw new Error("empty reply");
+  return reply;
 }
 
 export default async function handler(req, res) {
@@ -53,41 +89,21 @@ export default async function handler(req, res) {
 
   const messages = [{ role: "system", content: SYSTEM_PROMPT }, ...history];
 
-  try {
-    const upstream = await fetch(GROQ_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${key}`,
-      },
-      body: JSON.stringify({
-        model: MODEL,
-        messages,
-        temperature: 0.3,
-        max_tokens: 600,
-      }),
-    });
-
-    if (!upstream.ok) {
-      const detail = await upstream.text().catch(() => "");
-      console.error("Groq error", upstream.status, detail);
-      return res.status(502).json({
-        error: "The assistant is having trouble right now. Please try again, or email donalsienkum@gmail.com.",
-      });
+  let lastErr = null;
+  for (const model of MODELS) {
+    try {
+      const reply = await askGroq(model, messages, key);
+      res.setHeader("Cache-Control", "no-store");
+      return res.status(200).json({ reply });
+    } catch (err) {
+      lastErr = err;
+      console.error(`Model ${model} failed:`, err.status || "", err.detail || err.message || err);
+      // Try the next model for any failure (retired model, rate limit, transient error).
     }
-
-    const data = await upstream.json();
-    const reply = data?.choices?.[0]?.message?.content?.trim();
-    if (!reply) {
-      return res.status(502).json({ error: "The assistant returned an empty reply. Please try again." });
-    }
-
-    res.setHeader("Cache-Control", "no-store");
-    return res.status(200).json({ reply });
-  } catch (err) {
-    console.error("Chat handler failure", err);
-    return res.status(500).json({
-      error: "Something went wrong reaching the assistant. Please email donalsienkum@gmail.com.",
-    });
   }
+
+  console.error("All models failed. Last error:", lastErr?.status, lastErr?.detail || lastErr?.message);
+  return res.status(502).json({
+    error: "The assistant is having trouble right now. Please try again in a moment, or email donalsienkum@gmail.com.",
+  });
 }

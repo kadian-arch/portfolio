@@ -66,7 +66,7 @@ export default function Work() {
               <span className="text-[11px] text-faint font-mono">{BASTION.year}</span>
             </div>
 
-            <h3 className="text-3xl font-black tracking-tight">{BASTION.title}</h3>
+            <h3 className="font-display text-3xl font-extrabold tracking-tight">{BASTION.title}</h3>
             <p className="mt-1 text-muted font-semibold">{BASTION.tagline}</p>
 
             <p className="mt-5 text-[15px] leading-relaxed text-muted">{BASTION.summary}</p>
@@ -167,10 +167,10 @@ export default function Work() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.5, delay: i * 0.08 }}
-            className="card p-6 hover:border-accent/40 transition-colors flex flex-col"
+            className="card card-lift p-6 flex flex-col"
           >
             <div className="flex items-center justify-between mb-2">
-              <h4 className="font-black text-ink">{p.title}</h4>
+              <h4 className="font-display font-extrabold text-ink">{p.title}</h4>
               <span className="text-[11px] text-faint font-mono">{p.year}</span>
             </div>
             <p className="text-[13px] text-muted leading-relaxed flex-1">{p.desc}</p>

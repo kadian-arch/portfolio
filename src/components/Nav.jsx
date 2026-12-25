@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { Shield, Menu, X } from "lucide-react";
 
 const LINKS = [
@@ -13,11 +14,33 @@ const LINKS = [
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
+
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.3 });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Scroll-spy: highlight the nav link for the section currently in view.
+  useEffect(() => {
+    const ids = LINKS.map((l) => l.href.slice(1));
+    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
+    if (sections.length === 0) return;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(`#${e.target.id}`);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+    );
+    sections.forEach((s) => obs.observe(s));
+    return () => obs.disconnect();
   }, []);
 
   return (
@@ -26,22 +49,48 @@ export default function Nav() {
         scrolled ? "bg-base/80 backdrop-blur-xl border-b border-edge" : "bg-transparent"
       }`}
     >
+      {/* Reading-progress bar */}
+      <motion.div
+        style={{ scaleX: progress }}
+        className="absolute bottom-0 inset-x-0 h-[2px] origin-left bg-gradient-to-r from-accent via-accent2 to-accent"
+      />
+
       <nav className="container-x flex items-center justify-between h-16">
-        <a href="#top" className="flex items-center gap-2 font-black tracking-tight">
-          <Shield size={18} className="text-accent" />
-          <span className="text-ink">Donalsien</span>
+        <a href="#top" className="group flex items-center gap-2.5">
+          <span className="w-8 h-8 rounded-lg bg-accent/10 border border-accent/25 flex items-center justify-center group-hover:border-accent/50 transition-colors">
+            <Shield size={16} className="text-accent" />
+          </span>
+          <span className="leading-none">
+            <span className="block font-display font-extrabold tracking-tight text-ink text-[15px]">
+              Donalsien
+            </span>
+            <span className="block font-mono text-[9px] tracking-[0.2em] text-faint uppercase">
+              kda // security
+            </span>
+          </span>
         </a>
 
-        <div className="hidden md:flex items-center gap-8">
-          {LINKS.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="text-[13px] font-semibold text-muted hover:text-ink transition-colors"
-            >
-              {l.label}
-            </a>
-          ))}
+        <div className="hidden md:flex items-center gap-7">
+          {LINKS.map((l) => {
+            const isActive = active === l.href;
+            return (
+              <a
+                key={l.href}
+                href={l.href}
+                className={`relative text-[13px] font-semibold transition-colors ${
+                  isActive ? "text-accent" : "text-muted hover:text-ink"
+                }`}
+              >
+                {l.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="nav-active"
+                    className="absolute -bottom-1.5 left-0 right-0 h-px bg-accent"
+                  />
+                )}
+              </a>
+            );
+          })}
           <a href="#contact" className="btn-primary !py-2 !px-4">Get in touch</a>
         </div>
 
@@ -62,7 +111,9 @@ export default function Nav() {
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="text-sm font-semibold text-muted hover:text-ink"
+                className={`text-sm font-semibold ${
+                  active === l.href ? "text-accent" : "text-muted hover:text-ink"
+                }`}
               >
                 {l.label}
               </a>

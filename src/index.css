@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -9,8 +9,34 @@
   body {
     @apply bg-base text-ink font-sans antialiased;
     overflow-x: hidden;
+    /* Layered atmosphere: faint accent glows bleed in from the edges for depth. */
+    background-color: #081428;
+    background-image:
+      radial-gradient(900px 520px at 88% -8%, rgba(55, 219, 240, 0.09), transparent 60%),
+      radial-gradient(760px 620px at -12% 18%, rgba(79, 140, 247, 0.08), transparent 55%),
+      radial-gradient(820px 760px at 50% 128%, rgba(55, 219, 240, 0.05), transparent 60%);
+    background-attachment: fixed;
+  }
+  /* Fine grain overlay keeps the dark panels from looking flat. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   ::selection { @apply bg-accent/30 text-white; }
+
+  /* Visible, on-brand focus ring for keyboard users. */
+  :focus-visible {
+    outline: 2px solid #37dbf0;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  h1, h2, h3 { text-wrap: balance; }
 }
 
 @layer components {
@@ -27,15 +53,38 @@
 
   .card {
     @apply bg-panel border border-edge rounded-2xl;
+    position: relative;
+    transition: border-color 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.35s ease;
+    /* A hairline of light along the top edge gives panels a lit, dimensional feel. */
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+  }
+
+  /* Interactive cards lift and pick up an accent glow on hover. */
+  .card-lift:hover {
+    transform: translateY(-5px);
+    border-color: rgba(55, 219, 240, 0.45);
+    box-shadow:
+      0 24px 50px -24px rgba(0, 0, 0, 0.7),
+      0 0 0 1px rgba(55, 219, 240, 0.14),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
   }
 
   .btn-primary {
     @apply inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-[13px]
-           bg-accent text-base hover:bg-white transition-colors shadow-lg shadow-accent/20;
+           bg-accent text-base hover:bg-white transition-all shadow-lg shadow-accent/25;
   }
+  .btn-primary:hover { box-shadow: 0 10px 30px -8px rgba(55, 219, 240, 0.5); }
+
   .btn-ghost {
     @apply inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-[13px]
            border border-edge text-ink hover:border-accent hover:text-accent transition-colors;
+  }
+
+  /* Mono "chip" used for data labels and callsigns across the console identity. */
+  .data-chip {
+    @apply inline-flex items-center gap-1.5 font-mono text-[11px] tracking-wider
+           text-muted bg-base/50 border border-edge rounded-full px-3 py-1;
   }
 }
 
@@ -64,3 +113,22 @@
 .reticle::after  { top: -6px; right: -6px; border-width: 2px 2px 0 0; border-top-right-radius: 6px; }
 .reticle > .r-bl::before { bottom: -6px; left: -6px; border-width: 0 0 2px 2px; border-bottom-left-radius: 6px; }
 .reticle > .r-br::before { bottom: -6px; right: -6px; border-width: 0 2px 2px 0; border-bottom-right-radius: 6px; }
+
+/* Scanner sweep line for the portrait (security motif). */
+.scanline {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 44px;
+  background: linear-gradient(to bottom, transparent, rgba(55, 219, 240, 0.28), transparent);
+  pointer-events: none;
+  z-index: 15;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

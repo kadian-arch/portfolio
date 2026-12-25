@@ -14,6 +14,7 @@ export default {
         accent2:"#4f8cf7",   // blue secondary accent
       },
       fontFamily: {
+        display: ["Archivo", "Inter", "system-ui", "sans-serif"],
         sans: ["Inter", "system-ui", "sans-serif"],
         mono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
       },
@@ -27,10 +28,27 @@ export default {
           "0%":   { backgroundPosition: "0 0" },
           "100%": { backgroundPosition: "60px 60px" },
         },
+        scan: {
+          "0%":   { transform: "translateY(-120%)", opacity: "0" },
+          "15%":  { opacity: "0.9" },
+          "85%":  { opacity: "0.9" },
+          "100%": { transform: "translateY(2200%)", opacity: "0" },
+        },
+        glowpulse: {
+          "0%,100%": { boxShadow: "0 0 0 0 rgba(55,219,240,0.45)" },
+          "70%":     { boxShadow: "0 0 0 14px rgba(55,219,240,0)" },
+        },
+        shimmer: {
+          "0%":   { backgroundPosition: "-200% 0" },
+          "100%": { backgroundPosition: "200% 0" },
+        },
       },
       animation: {
         floaty: "floaty 6s ease-in-out infinite",
         gridpan: "gridpan 20s linear infinite",
+        scan: "scan 4.5s cubic-bezier(0.4,0,0.2,1) infinite",
+        glowpulse: "glowpulse 2.6s ease-out infinite",
+        shimmer: "shimmer 6s linear infinite",
       },
     },
   },

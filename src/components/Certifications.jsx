@@ -14,13 +14,13 @@ export default function Certifications() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.5, delay: i * 0.08 }}
-            className="card p-6 hover:border-accent/40 transition-colors flex items-start gap-4"
+            className="card card-lift p-6 flex items-start gap-4"
           >
             <div className="w-9 h-9 shrink-0 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center">
               <BadgeCheck size={17} className="text-accent" />
             </div>
             <div className="min-w-0">
-              <h4 className="font-black text-ink leading-snug">{c.name}</h4>
+              <h4 className="font-display font-extrabold text-ink leading-snug">{c.name}</h4>
               {(c.issuer || c.date) && (
                 <p className="text-[13px] text-muted mt-1">
                   {c.issuer}

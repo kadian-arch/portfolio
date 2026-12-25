@@ -25,7 +25,7 @@ export default function Writing() {
                   <ArrowUpRight size={16} className="ml-auto text-faint group-hover:text-accent transition-colors" />
                 )}
               </div>
-              <h4 className="font-black text-ink text-lg leading-snug group-hover:text-accent transition-colors">
+              <h4 className="font-display font-extrabold text-ink text-lg leading-snug group-hover:text-accent transition-colors">
                 {p.title}
               </h4>
               <p className="mt-2 text-[14px] text-muted leading-relaxed">{p.blurb}</p>
@@ -38,7 +38,7 @@ export default function Writing() {
               target="_blank"
               rel="noreferrer"
               {...anim}
-              className="card p-6 group hover:border-accent/40 transition-colors block"
+              className="card card-lift p-6 group block"
             >
               {inner}
             </motion.a>

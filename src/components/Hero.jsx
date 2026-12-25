@@ -39,8 +39,12 @@ export default function Hero() {
           </motion.p>
 
           <motion.h1 variants={fade} initial="hidden" animate="show" custom={1}
-            className="text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.05] tracking-tight">
-            Hi, I'm <span className="grad-text">Donalsien A.</span>
+            className="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[0.98] tracking-tight">
+            Hi, I'm{" "}
+            <span className="grad-text relative inline-block">
+              Donalsien A.
+              <span className="absolute -inset-x-2 -inset-y-1 -z-10 bg-accent/15 blur-2xl rounded-full" aria-hidden="true" />
+            </span>
           </motion.h1>
 
           <motion.p variants={fade} initial="hidden" animate="show" custom={2}
@@ -84,6 +88,8 @@ export default function Hero() {
             <div className="relative card overflow-hidden">
               <img src={profile} alt={PROFILE.name} className="w-full object-cover" />
               <div className="absolute inset-0 ring-1 ring-inset ring-white/5 rounded-2xl" />
+              {/* Scanner sweep (security motif) */}
+              <span className="scanline animate-scan" aria-hidden="true" />
               {/* monospace ID tag on the image */}
               <div className="absolute top-3 left-3 font-mono text-[10px] text-accent bg-base/70 backdrop-blur border border-accent/30 rounded px-2 py-0.5">
                 ID://KDA-2026

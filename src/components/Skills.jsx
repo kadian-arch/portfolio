@@ -25,13 +25,13 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="card p-6 hover:border-accent/40 transition-colors"
+              className="card card-lift p-6"
             >
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-9 h-9 rounded-lg bg-accent/10 border border-accent/20 flex items-center justify-center">
                   <Icon size={17} className="text-accent" />
                 </div>
-                <h4 className="font-black text-ink">{s.group}</h4>
+                <h4 className="font-display font-extrabold text-ink">{s.group}</h4>
               </div>
               <div className="flex flex-wrap gap-2">
                 {s.items.map((it) => (

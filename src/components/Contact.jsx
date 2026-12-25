@@ -70,7 +70,7 @@ export default function Contact() {
             );
             return href ? (
               <a key={label} href={href}
-                className="card p-4 flex items-center gap-4 hover:border-accent/40 transition-colors">
+                className="card card-lift p-4 flex items-center gap-4">
                 {inner}
               </a>
             ) : (

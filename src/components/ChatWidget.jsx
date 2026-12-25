@@ -126,8 +126,10 @@ export default function ChatWidget() {
       <motion.button
         onClick={() => setOpen((o) => !o)}
         aria-label={open ? "Close assistant" : "Open assistant"}
-        className="fixed bottom-5 right-5 z-[60] w-14 h-14 rounded-full flex items-center justify-center
-                   bg-accent text-base shadow-lg shadow-accent/30 hover:bg-white transition-colors"
+        className={`fixed bottom-5 right-5 z-[60] w-14 h-14 rounded-full flex items-center justify-center
+                   bg-accent text-base shadow-lg shadow-accent/30 hover:bg-white transition-colors ${
+                     open ? "" : "animate-glowpulse"
+                   }`}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
       >
@@ -165,8 +167,11 @@ export default function ChatWidget() {
                 <ShieldCheck size={18} className="text-accent" />
               </div>
               <div className="min-w-0 leading-tight">
-                <p className="text-ink font-bold text-sm">Ask about Kum</p>
-                <p className="text-faint text-[11px] font-mono">portfolio assistant</p>
+                <p className="font-display text-ink font-extrabold text-sm">Portfolio assistant</p>
+                <p className="text-[11px] font-mono flex items-center gap-1.5 mt-0.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="text-faint tracking-wider">online</span>
+                </p>
               </div>
               <button
                 onClick={() => setOpen(false)}
