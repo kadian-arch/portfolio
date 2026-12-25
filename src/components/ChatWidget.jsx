@@ -12,45 +12,46 @@ const SUGGESTIONS = [
   "Tell me about CheckAm",
 ];
 
-// Render plain text with clickable links/emails and **bold**, without dangerouslySetInnerHTML.
+const linkClass = "text-accent underline underline-offset-2 hover:text-white break-words";
+
+// Render light Markdown (links, bold, italic) plus bare URLs and emails as real nodes,
+// without dangerouslySetInnerHTML. Keeps the assistant's replies clean whatever it emits.
 function renderRich(text, keyPrefix) {
-  const boldSplit = text.split(/(\*\*[^*]+\*\*)/g);
-  return boldSplit.map((chunk, i) => {
-    if (/^\*\*[^*]+\*\*$/.test(chunk)) {
-      return (
-        <strong key={`${keyPrefix}-b${i}`} className="font-semibold text-ink">
-          {chunk.slice(2, -2)}
-        </strong>
+  // Order matters: markdown link, bold, italic, bare url, email, bare www.
+  const pattern =
+    /(\[[^\]]+\]\((?:https?:\/\/|mailto:)[^\s)]+\))|(\*\*[^*]+\*\*)|(\*[^*\n]+\*)|(https?:\/\/[^\s)]+)|([\w.+-]+@[\w-]+\.[\w.-]+)|(www\.[^\s)]+)/g;
+  const out = [];
+  let last = 0;
+  let m;
+  let i = 0;
+  while ((m = pattern.exec(text)) !== null) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    const key = `${keyPrefix}-${i++}`;
+    if (m[1]) {
+      const mm = /\[([^\]]+)\]\(([^)]+)\)/.exec(m[1]);
+      const href = mm[2];
+      out.push(
+        <a key={key} href={href} target={href.startsWith("mailto:") ? undefined : "_blank"} rel="noreferrer" className={linkClass}>
+          {mm[1]}
+        </a>
       );
+    } else if (m[2]) {
+      out.push(<strong key={key} className="font-semibold text-ink">{m[2].slice(2, -2)}</strong>);
+    } else if (m[3]) {
+      out.push(<em key={key} className="italic">{m[3].slice(1, -1)}</em>);
+    } else if (m[4]) {
+      out.push(<a key={key} href={m[4]} target="_blank" rel="noreferrer" className={linkClass}>{m[4]}</a>);
+    } else if (m[5]) {
+      out.push(<a key={key} href={`mailto:${m[5]}`} className={linkClass}>{m[5]}</a>);
+    } else if (m[6]) {
+      out.push(<a key={key} href={`https://${m[6]}`} target="_blank" rel="noreferrer" className={linkClass}>{m[6]}</a>);
     }
-    const parts = chunk.split(/(\bhttps?:\/\/[^\s)]+|\b[\w.+-]+@[\w-]+\.[\w.-]+\b|\bwww\.[^\s)]+)/g);
-    return (
-      <Fragment key={`${keyPrefix}-t${i}`}>
-        {parts.map((p, j) => {
-          if (!p) return null;
-          const isEmail = /^[\w.+-]+@[\w-]+\.[\w.-]+$/.test(p);
-          const isUrl = /^(https?:\/\/|www\.)/.test(p);
-          if (isEmail) {
-            return (
-              <a key={j} href={`mailto:${p}`} className="text-accent underline underline-offset-2 hover:text-white">
-                {p}
-              </a>
-            );
-          }
-          if (isUrl) {
-            const href = p.startsWith("http") ? p : `https://${p}`;
-            return (
-              <a key={j} href={href} target="_blank" rel="noreferrer"
-                className="text-accent underline underline-offset-2 hover:text-white break-all">
-                {p}
-              </a>
-            );
-          }
-          return <Fragment key={j}>{p}</Fragment>;
-        })}
-      </Fragment>
-    );
-  });
+    last = pattern.lastIndex;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out.map((n, idx) =>
+    typeof n === "string" ? <Fragment key={`${keyPrefix}-s${idx}`}>{n}</Fragment> : n
+  );
 }
 
 function TypingDots() {
